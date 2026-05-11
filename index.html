@@ -16,21 +16,38 @@
         <div class="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl"></div>
     </div>
 
-    <header class="relative z-10 border-b border-white/70 bg-gradient-to-r from-white/90 via-white/75 to-white/90 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:px-6 lg:px-8">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.25em] text-emerald-600">Studio Metrics</p>
-                <h1 class="[font-family:'Space_Grotesk',sans-serif] text-xl font-bold text-slate-900 sm:text-2xl">Dashboard de Influencer</h1>
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-white/70 bg-gradient-to-r from-white/90 via-white/75 to-white/90 backdrop-blur md:relative">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+            <div class="flex min-w-0 items-center gap-3">
+                <div class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-500 text-sm font-extrabold text-white shadow-sm shadow-emerald-500/30">FB</div>
+                <div class="min-w-0">
+                    <p class="truncate text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-600 sm:text-xs">Studio Metrics</p>
+                    <h1 class="truncate [font-family:'Space_Grotesk',sans-serif] text-base font-bold text-slate-900 sm:text-xl">Dashboard de Influencer</h1>
+                </div>
             </div>
-            <nav aria-label="Navegación principal" class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 text-sm font-semibold text-slate-600 [scrollbar-width:none] md:mx-0 md:justify-end md:px-0 md:pb-0">
-                <a href="#kpis" class="shrink-0 rounded-full bg-white/90 px-4 py-2 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:bg-emerald-100 hover:text-emerald-800 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2">KPIs</a>
-                <a href="#drivers" class="shrink-0 rounded-full bg-white/90 px-4 py-2 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:bg-sky-100 hover:text-sky-800 hover:shadow-md">Drivers</a>
-                <a href="#operativo" class="shrink-0 rounded-full bg-white/90 px-4 py-2 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:bg-amber-100 hover:text-amber-800 hover:shadow-md">Operativo</a>
+            <button id="mobile-nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" class="grid h-10 w-10 place-items-center rounded-xl bg-white/90 text-slate-700 shadow-sm ring-1 ring-slate-200/80 transition hover:bg-slate-100 md:hidden">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+                </svg>
+            </button>
+            <nav aria-label="Navegación principal" class="hidden items-center justify-end gap-2 text-sm font-semibold text-slate-600 md:flex">
+                <a href="#kpis" class="shrink-0 rounded-full bg-white/90 px-3 py-1.5 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:bg-emerald-100 hover:text-emerald-800 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 sm:px-4 sm:py-2">KPIs</a>
+                <a href="#drivers" class="shrink-0 rounded-full bg-white/90 px-3 py-1.5 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:bg-sky-100 hover:text-sky-800 hover:shadow-md sm:px-4 sm:py-2">Drivers</a>
+                <a href="#operativo" class="shrink-0 rounded-full bg-white/90 px-3 py-1.5 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:bg-amber-100 hover:text-amber-800 hover:shadow-md sm:px-4 sm:py-2">Operativo</a>
             </nav>
         </div>
     </header>
 
-    <main class="relative z-10 mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 md:py-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:px-8">
+    <div id="mobile-nav-overlay" class="fixed inset-0 z-40 hidden bg-slate-900/30 md:hidden" aria-hidden="true"></div>
+    <nav id="mobile-nav-panel" aria-label="Navegación móvil" class="fixed inset-x-4 top-20 z-50 hidden rounded-2xl border border-white/70 bg-white/95 p-3 shadow-xl shadow-slate-900/15 md:hidden">
+        <div class="grid gap-2 text-sm font-semibold text-slate-700">
+            <a href="#kpis" class="rounded-xl bg-emerald-50 px-4 py-2.5 text-emerald-800">KPIs</a>
+            <a href="#drivers" class="rounded-xl bg-sky-50 px-4 py-2.5 text-sky-800">Drivers</a>
+            <a href="#operativo" class="rounded-xl bg-amber-50 px-4 py-2.5 text-amber-800">Operativo</a>
+        </div>
+    </nav>
+
+    <main class="relative z-10 mx-auto grid max-w-7xl gap-6 px-4 pb-6 pt-24 sm:px-6 md:py-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:px-8">
         <aside class="rounded-3xl border border-slate-900/10 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 p-4 text-slate-100 shadow-xl shadow-slate-900/20 lg:sticky lg:top-6 lg:h-fit">
             <h2 class="mb-4 [font-family:'Space_Grotesk',sans-serif] text-base font-bold text-white">Resumen rápido</h2>
             <ul class="space-y-3 text-sm text-slate-100">
@@ -309,53 +326,53 @@
                     </div>
                 </article>
 
-                <div class="grid gap-4 lg:grid-cols-2">
-                    <article class="rounded-3xl border border-white/70 bg-white/95 p-5 shadow-sm ring-1 ring-slate-100">
-                        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="grid min-w-0 gap-4 lg:grid-cols-2">
+                    <article class="min-w-0 rounded-3xl border border-white/70 bg-white/95 p-4 shadow-sm ring-1 ring-slate-100 sm:p-5">
+                        <div class="mb-4 flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
                             <h3 class="text-base font-bold text-slate-900">Tabla de plataformas</h3>
                             <p class="text-sm text-slate-600">Mejor plataforma: YouTube (ROI)</p>
                         </div>
-                        <div class="overflow-x-auto">
+                        <div class="w-full max-w-full overflow-x-auto">
                             <table class="min-w-full text-left text-sm">
                                 <caption class="sr-only">
                                     Tabla de plataformas con alcance, engagement y conversión
                                 </caption>
                                 <thead>
                                     <tr class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
-                                        <th class="px-3 py-2 font-semibold">Plataforma</th>
-                                        <th class="px-3 py-2 font-semibold">Alcance</th>
-                                        <th class="px-3 py-2 font-semibold">Engagement</th>
-                                        <th class="px-3 py-2 font-semibold">conversión</th>
+                                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Plataforma</th>
+                                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Alcance</th>
+                                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Engagement</th>
+                                        <th class="whitespace-nowrap px-3 py-2 font-semibold">conversión</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="border-b border-slate-100"><td class="px-3 py-3 font-semibold">Instagram</td><td class="px-3 py-3">210k</td><td class="px-3 py-3">8.2%</td><td class="px-3 py-3">5.1%</td></tr>
-                                    <tr class="border-b border-slate-100"><td class="px-3 py-3 font-semibold">TikTok</td><td class="px-3 py-3">165k</td><td class="px-3 py-3">9.5%</td><td class="px-3 py-3">4.3%</td></tr>
-                                    <tr><td class="px-3 py-3 font-semibold">YouTube</td><td class="px-3 py-3">105k</td><td class="px-3 py-3">6.1%</td><td class="px-3 py-3">5.9%</td></tr>
+                                    <tr class="border-b border-slate-100"><td class="whitespace-nowrap px-3 py-3 font-semibold">Instagram</td><td class="whitespace-nowrap px-3 py-3">210k</td><td class="whitespace-nowrap px-3 py-3">8.2%</td><td class="whitespace-nowrap px-3 py-3">5.1%</td></tr>
+                                    <tr class="border-b border-slate-100"><td class="whitespace-nowrap px-3 py-3 font-semibold">TikTok</td><td class="whitespace-nowrap px-3 py-3">165k</td><td class="whitespace-nowrap px-3 py-3">9.5%</td><td class="whitespace-nowrap px-3 py-3">4.3%</td></tr>
+                                    <tr><td class="whitespace-nowrap px-3 py-3 font-semibold">YouTube</td><td class="whitespace-nowrap px-3 py-3">105k</td><td class="whitespace-nowrap px-3 py-3">6.1%</td><td class="whitespace-nowrap px-3 py-3">5.9%</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </article>
 
-                    <article class="rounded-3xl border border-white/70 bg-white/95 p-5 shadow-sm ring-1 ring-slate-100">
+                    <article class="rounded-3xl border border-white/70 bg-white/95 p-4 shadow-sm ring-1 ring-slate-100 sm:p-5">
                         <h3 class="text-base font-bold text-slate-900">Top plataformas (ranking)</h3>
                         <p class="mt-1 text-sm text-slate-600">Ordenadas por retorno estimado</p>
                         <ol class="mt-4 space-y-3 text-sm">
-                            <li class="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+                            <li class="flex flex-col items-start gap-1 rounded-xl border border-emerald-200 bg-emerald-50 p-3 sm:flex-row sm:items-center sm:justify-between">
                                 <span class="font-semibold text-emerald-900">1. YouTube</span>
-                                <span class="font-bold text-emerald-800">ROI 3.6x</span>
+                                <span class="self-end font-bold text-emerald-800 sm:self-auto">ROI 3.6x</span>
                             </li>
-                            <li class="flex items-center justify-between rounded-xl border border-sky-200 bg-sky-50 p-3">
+                            <li class="flex flex-col items-start gap-1 rounded-xl border border-sky-200 bg-sky-50 p-3 sm:flex-row sm:items-center sm:justify-between">
                                 <span class="font-semibold text-sky-900">2. Instagram</span>
-                                <span class="font-bold text-sky-800">ROI 3.2x</span>
+                                <span class="self-end font-bold text-sky-800 sm:self-auto">ROI 3.2x</span>
                             </li>
-                            <li class="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 p-3">
+                            <li class="flex flex-col items-start gap-1 rounded-xl border border-amber-200 bg-amber-50 p-3 sm:flex-row sm:items-center sm:justify-between">
                                 <span class="font-semibold text-amber-900">3. TikTok</span>
-                                <span class="font-bold text-amber-800">ROI 2.7x</span>
+                                <span class="self-end font-bold text-amber-800 sm:self-auto">ROI 2.7x</span>
                             </li>
-                            <li class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3">
+                            <li class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center sm:justify-between">
                                 <span class="font-semibold text-slate-700">4. Podcast</span>
-                                <span class="font-bold text-slate-700">ROI 2.1x</span>
+                                <span class="self-end font-bold text-slate-700 sm:self-auto">ROI 2.1x</span>
                             </li>
                         </ol>
                     </article>
@@ -411,5 +428,41 @@
             </section>
         </div>
     </main>
+    <script>
+        const mobileNavButton = document.getElementById("mobile-nav-toggle");
+        const mobileNavPanel = document.getElementById("mobile-nav-panel");
+        const mobileNavOverlay = document.getElementById("mobile-nav-overlay");
+
+        if (mobileNavButton && mobileNavPanel && mobileNavOverlay) {
+            const setMenuState = (open) => {
+                mobileNavPanel.classList.toggle("hidden", !open);
+                mobileNavOverlay.classList.toggle("hidden", !open);
+                mobileNavButton.setAttribute("aria-expanded", open ? "true" : "false");
+                document.body.classList.toggle("overflow-hidden", open);
+            };
+
+            mobileNavButton.addEventListener("click", () => {
+                const isOpen = mobileNavButton.getAttribute("aria-expanded") === "true";
+                setMenuState(!isOpen);
+            });
+
+            mobileNavOverlay.addEventListener("click", () => setMenuState(false));
+            mobileNavPanel.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => setMenuState(false));
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    setMenuState(false);
+                }
+            });
+
+            window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
+                if (event.matches) {
+                    setMenuState(false);
+                }
+            });
+        }
+    </script>
 </body>
 </html>
